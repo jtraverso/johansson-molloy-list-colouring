@@ -1,0 +1,29 @@
+name = "molloy_johansson"
+version = "0.1.0"
+defaultTargets = ["MolloyJohansson", "MolloyChallenge", "MolloySolution"]
+requiresModuleSystem = true
+
+[leanOptions]
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc3"
+
+[[require]]
+name = "egj_pseudorandom"
+git = "https://github.com/jtraverso/pseudorandom-hypergraph-matchings"
+rev = "3957f3c0dbc34fd310cb5fecf7941fddc9ef6c8f"
+
+[[lean_lib]]
+name = "MolloyJohansson"
+globs = ["MolloyJohansson.+"]
+
+[[lean_lib]]
+name = "MolloyChallenge"
+roots = ["MolloyChallenge"]
+
+[[lean_lib]]
+name = "MolloySolution"
+roots = ["MolloySolution"]

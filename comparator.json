@@ -1,0 +1,17 @@
+{
+  "challenge_module": "MolloyChallenge",
+  "solution_module": "MolloySolution",
+  "theorem_names": [
+    "MolloyJohansson.list_colouring",
+    "MolloyJohansson.list_colouring_explicit",
+    "MolloyJohansson.colorable",
+    "MolloyJohansson.chromaticNumber_le"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

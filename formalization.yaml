@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Johansson–Molloy theorem: list colouring triangle-free graphs with (1 + ε) Δ / ln Δ colours"
+  description: >-
+    A Lean 4 / Mathlib proof of Molloy's theorem (The list chromatic number of graphs with small
+    clique number, JCTB 2019, Theorem 1) for list colouring: for every ε > 0 there is Δ₀ such that
+    for every Δ ≥ Δ₀, every finite triangle-free graph whose degrees are all at most Δ can be
+    properly coloured from any lists of at least (1 + ε) Δ / ln Δ colours (list_colouring), with
+    the explicit threshold Δ ≥ (1000/a²)^(1/a), a = ε/(4(1+ε)), for 0 < ε ≤ 1
+    (list_colouring_explicit); consequences for G.Colorable and G.chromaticNumber (colorable,
+    chromaticNumber_le). The proof follows Bernshteyn's Local Lemma version of Molloy's argument
+    (The Johansson–Molloy theorem for DP-coloring, Section 3, list-colouring case): a uniformly
+    random proper partial colouring analysed with a lopsided Local Lemma on a finite uniform sample
+    space (proved here, no independence needed), the conditional independence of the colours on a
+    neighbourhood given the rest (triangle-freeness), Molloy's coupon-collector lemma (convexity,
+    a negative-correlation Chernoff lower tail proved by exposing one coordinate at a time, and a
+    degree tail from E[2^D · 1(c survives)] = 1), and the finishing Local Lemma step with colour
+    degrees at most ℓ/16. Finite product spaces come from the registered EGJ entry
+    (PALOMAR-2026-10-17-000004) through a pinned lake dependency.
+  authors:
+    - "Juan Pablo Traverso Gianini"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Juan Pablo Traverso Gianini"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05D40"]
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "The list chromatic number of graphs with small clique number"
+    authors:
+      - "Michael Molloy"
+    id: "arXiv:1701.09133"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series B 134 (2019) 264–284; Theorem 1"
+    relationship: "formalizes"
+    note: >-
+      The formalization is by a different author; the article's author was not involved. The proof
+      formalized is Bernshteyn's Local Lemma variant of Molloy's argument.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "The Johansson–Molloy theorem for DP-coloring"
+    authors:
+      - "Anton Bernshteyn"
+    id: "arXiv:1708.03843"
+    type: "paper"
+    location: "Random Structures & Algorithms 54 (2019) 653–664; Section 3 (Lemmas 3.1–3.6, appendix), list-colouring case"
+    relationship: "adapts"
+    note: >-
+      The formalization is by a different author; the article's author was not involved. The proof
+      of Section 3 (Lemmas 3.1, 3.2, 3.4 in its appendix form, 3.5, 3.6) is followed for list
+      colouring, with the constant and tail-bound changes listed under fidelity. Its proof of the
+      negative-correlation Claim (Section 3.3) is a one-line remark ("since the sets N_H(x) and
+      N_H(Y) are disjoint"); it is correct but needs the fact that each neighbour picks at most one
+      colour, and it is replaced here by a complete exposure argument.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "PALOMAR-2026-10-17-000004 (jtraverso/pseudorandom-hypergraph-matchings @ 3957f3c)"
+    relationship: "builds-on"
+    note: >-
+      Pinned dependency: finite product probability spaces PseudorandomLib.FiniteProb (pE, pE_prod,
+      pE_equiv, pE_mono) and the exposure recursion PseudorandomLib.Bernstein.rmean.
+  - id: "PALOMAR-2026-10-20-000004 (jtraverso/lovasz-local-lemma @ 9d020fa)"
+    relationship: "related"
+    note: >-
+      The Lovász Local Lemma with mutual independence (measure-theoretic). Not used: the uniformly
+      random partial colouring needs the lopsided form without independence, proved here on a
+      finite uniform sample space.
+
+status:
+  scope: >-
+    Molloy's Theorem 1 for list colouring (hence ordinary colouring), with Δ any upper bound on the
+    degrees. Not formalized: the DP-colouring version (Bernshteyn, Theorem 1.3), Molloy's
+    Theorem 2 for K_r-free graphs, the Aharoni–Haxell theorem (the finishing step uses the weaker
+    Local Lemma version, as in Bernshteyn's appendix), and any optimisation of Δ₀.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+fidelity:
+  divergences: >-
+    Degrees are bounded by a parameter Δ (any upper bound, so Δ = maxDegree is included) and
+    lists have at least (1 + ε) Δ / ln Δ elements of an arbitrary colour type; an L-colouring is
+    written out (f v ∈ L v, adjacent vertices get different colours). Constants differ from the
+    papers: ℓ = ⌊Δ^(ε/(2(1+ε)))⌋, colour degrees at most ⌊ℓ/16⌋ (ordered pairs in the finishing
+    lemma), explicit threshold Δ ≥ (1000/a²)^(1/a), a = ε/(4(1+ε)), for 0 < ε ≤ 1, and min(ε, 1)
+    for larger ε. Probabilities are cardinalities in finite sample spaces (no measure theory). The
+    Chernoff bound for negatively correlated indicators is replaced by a direct exponential-moment
+    bound for the surviving colours; the degree tail uses E[2^D · 1(c survives)] = 1 instead of
+    Bernshteyn's case distinction and the Chernoff bound.
+
+acknowledgements: >-
+  Mathlib and the Lean community.
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        Wrote the Lean development (MolloyJohansson/*.lean), the Challenge/Solution pair and the
+        packaging under the author's direction, checked with lake build, #print axioms and a
+        comparison of the elaborated Challenge and Solution statements (pp.all) (Lean
+        v4.35.0-rc3, Mathlib c55e6e786f49471c72fbddbec5415808896aec1e).
+      cost:
+        wall_time: "under a day"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Natural-language instructions in Spanish, directed by the author."
+  spend_usd: "subscription-based"
+  notes: >-
+    The result was chosen by the human author; the Lean development is AI-written under the
+    author's direction and mechanically verified: no sorry, axioms limited to propext,
+    Classical.choice and Quot.sound, identical elaborated statements in the Challenge and the
+    Solution.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI agent in Claude Code, acting for the author)"
+  notes: >-
+    Agent review by Claude Opus 5.5, distinct from the mechanical verification. No independent
+    human review has been performed. No mathematical novelty is claimed.
+
+alignment:
+  namespace: "MolloyJohansson"
+  statements:
+    - {source: "Molloy 2019, Theorem 1 (list colouring, (1+o(1)) Δ/ln Δ)", lean: "MolloyJohansson.list_colouring", module: "MolloyChallenge", status: "proved"}
+    - {source: "Theorem 1 with an explicit threshold, 0 < ε ≤ 1", lean: "MolloyJohansson.list_colouring_explicit", module: "MolloyChallenge", status: "proved"}
+    - {source: "Theorem 1, ordinary colouring (Johansson's theorem with constant 1)", lean: "MolloyJohansson.colorable", module: "MolloyChallenge", status: "proved"}
+    - {source: "Theorem 1, chromatic number form χ(G) ≤ (1+ε) Δ(G)/ln Δ(G)", lean: "MolloyJohansson.chromaticNumber_le", module: "MolloyChallenge", status: "proved"}
